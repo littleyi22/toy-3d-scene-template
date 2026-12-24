@@ -65,14 +65,14 @@ AI 助手會寫好 `scene.json`、檢查，再看過畫面。
 <div id="scene" style="height:480px"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-  import { play } from 'https://cdn.jsdelivr.net/gh/littleyi22/toy-3d-scene-template@1.0.0/kit/player.js';
-  const base = 'https://cdn.jsdelivr.net/gh/littleyi22/toy-3d-scene-template@1.0.0/';
+  import { play } from 'https://littleyi22.github.io/toy-3d-scene-template/kit/player.js';
+  const base = 'https://littleyi22.github.io/toy-3d-scene-template/';
   const scene = await (await fetch(base + 'examples/peach.json')).json();
   play(document.getElementById('scene'), { base, scene });
 </script>
 ```
 
-網址裡的 `1.0.0` 是版本。這裡以後更新，也不會影響你已經做好的網頁。
+程式和素材會從這個 Repo 讀取。想自己保管的話，先照「做成自己的網站」複製一份，再把兩個網址換成你的。
 
 ## 捏新的道具
 

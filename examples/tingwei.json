@@ -1,0 +1,29 @@
+{
+ "title": "天子與廷尉",
+ "text": "〈張釋之執法〉\n法者，天子所與天下公共也。今法如此而更重之，是法不信於民也。",
+ "ground": "stone",
+ "backdrop": "palace",
+ "light": "day",
+ "music": "where_the_clouds_descend",
+ "camera": {"from": [2.9, 2.5, 6.4], "to": [0.1, 1.35, -1.8]},
+ "items": [
+  {"id": "rug_orange", "x": 0, "z": -2.8, "size": 1.2},
+  {"id": "throne", "x": 0, "z": -4.7},
+  {"id": "landscape_screen", "x": 0, "z": -6.2},
+  {"id": "han_wendi", "x": 0, "z": -3, "on": true, "action": "talk", "name": "漢文帝", "say": "你只罰他錢？", "mood": "angry"},
+  {"id": "zhang_shizhi", "x": -1.7, "z": -0.4, "turn": 150, "action": "bow", "name": "張釋之", "say": "法律是天子和天下人共同遵守的。"},
+  {"id": "villager", "x": 1.7, "z": -0.1, "turn": 215, "action": "kneel", "name": "縣人"},
+  {"id": "guard", "x": -3.9, "z": -2, "turn": 70},
+  {"id": "guard", "x": 3.9, "z": -2, "turn": -70},
+  {"id": "round_fan", "x": -2.1, "z": -4.9},
+  {"id": "round_fan", "x": 2.1, "z": -4.9},
+  {"id": "pillar", "x": -4.7, "z": -4.8},
+  {"id": "pillar", "x": 4.7, "z": -4.8},
+  {"id": "bronze_ding", "x": -3.3, "z": -3.8},
+  {"id": "bronze_ding", "x": 3.3, "z": -3.8},
+  {"id": "banner", "x": -6.2, "z": -3.4},
+  {"id": "banner", "x": 6.2, "z": -3.4},
+  {"id": "stone_lion", "x": -6.4, "z": -1, "turn": 30},
+  {"id": "stone_lion", "x": 6.4, "z": -1, "turn": -30}
+ ]
+}

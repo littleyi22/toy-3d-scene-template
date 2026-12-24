@@ -1,0 +1,30 @@
+{
+ "title": "鴻門宴",
+ "text": "《史記．項羽本紀》\n沛公旦日從百餘騎來見項王，至鴻門。",
+ "ground": "earth",
+ "backdrop": "hills",
+ "light": "day",
+ "music": "blade_beneath_the_clouds",
+ "camera": {"from": [-2.2, 2.2, 8.4], "to": [0.2, 1.4, -1.7]},
+ "items": [
+  {"id": "tent", "x": -5, "z": -6, "turn": 20},
+  {"id": "tent", "x": 0, "z": -8.4},
+  {"id": "tent", "x": 5.4, "z": -6, "turn": -20},
+  {"id": "rug_orange", "x": 0, "z": -1.7, "size": 1.15},
+  {"id": "banquet_table", "x": -1.7, "z": -1.9, "turn": 50},
+  {"id": "banquet_table", "x": 1.7, "z": -1.9, "turn": -50},
+  {"id": "xiang_yu", "x": 2.3, "z": -2.9, "turn": -35, "name": "項羽", "say": "那是你的部下曹無傷說的！", "mood": "angry"},
+  {"id": "liu_bang", "x": -2.3, "z": -2.9, "turn": 35, "name": "劉邦", "say": "有小人亂說話，害我們產生誤會。", "mood": "sad"},
+  {"id": "campfire", "x": 0, "z": 1.4},
+  {"id": "lantern_stand", "x": -3.8, "z": -1.2},
+  {"id": "lantern_stand", "x": 3.8, "z": -1.2},
+  {"id": "guard", "x": -4.4, "z": -0.4, "turn": 65},
+  {"id": "guard", "x": 4.4, "z": -0.4, "turn": -65},
+  {"id": "weapon_rack", "x": -6.9, "z": -2.2, "turn": 60},
+  {"id": "drum", "x": 6.7, "z": -2.4, "turn": -50},
+  {"id": "banner", "x": -2.7, "z": -6.2},
+  {"id": "banner", "x": 2.9, "z": -6.2},
+  {"id": "horse", "x": 7.6, "z": 1.2, "turn": -110},
+  {"id": "wooden_box", "x": -3.5, "z": -4.6, "turn": 15}
+ ]
+}

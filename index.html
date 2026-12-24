@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>玩具風 3D 場景</title>
+<meta name="description" content="用玩具風素材搭出來的 3D 場景，可以拖曳旋轉、滾輪縮放。">
+<style>html,body,#scene{height:100%;margin:0}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="scene"></div>
+<script type="module">
+// 想換成自己的場景，改 scene.json 就好，這一頁不用動。
+import { play } from './kit/player.js';
+import { unpackScene } from './kit/scene-format.js';
+import props from './my-props.js';                                   // 自己捏的道具
+
+const box = document.getElementById('scene'), shared = /^#s=(.+)$/.exec(location.hash);
+const wanted = new URLSearchParams(location.search).get('scene') || 'scene.json';   // 例如 index.html?scene=examples/farm.json
+const file = /^[\w-]+(\/[\w-]+)*\.json$/.test(wanted) ? wanted : 'scene.json';
+try {
+  const scene = shared ? await unpackScene(shared[1]) : JSON.parse(await (await fetch(file, { cache: 'no-cache' })).text());
+  if (scene.title) document.title = scene.title;
+  play(box, { scene, props, allowFiles: !shared, check: ['localhost', '127.0.0.1'].includes(location.hostname), edit: 'editor/' });
+} catch (e) {
+  box.style.cssText = 'display:grid;place-content:center;padding:24px;font:18px/1.8 sans-serif;text-align:center'; box.textContent = shared ? `這個場景打不開：${e.message}。` : `${file} 讀不出來：${e.message}`;
+}
+addEventListener('hashchange', () => location.reload());
+</script>
+</body>
+</html>

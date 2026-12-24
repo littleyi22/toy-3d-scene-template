@@ -1,0 +1,31 @@
+{
+ "title": "歸園田居",
+ "text": "陶淵明〈歸園田居〉其三\n種豆南山下，草盛豆苗稀。\n晨興理荒穢，帶月荷鋤歸。",
+ "ground": "road",
+ "backdrop": "hills",
+ "light": "sunset",
+ "music": "forest",
+ "camera": {"from": [-3.6, 2.8, 10], "to": [0.6, 1.25, -1]},
+ "items": [
+  {"id": "cottage", "x": -5.2, "z": -4.8, "turn": 28},
+  {"id": "willow", "x": -8.6, "z": -1.2},
+  {"id": "peach_tree", "x": -1.9, "z": -7.4},
+  {"id": "pine", "x": 8.6, "z": -6.6, "size": 1.2},
+  {"id": "vegetable_field", "x": 4.6, "z": -2.6},
+  {"id": "vegetable_field", "x": 4.6, "z": -0.1},
+  {"id": "bamboo_fence", "x": 4.4, "z": -4.2},
+  {"id": "bamboo_fence", "x": 7.4, "z": -4.2},
+  {"id": "bamboo_fence", "x": 6.6, "z": 1.6},
+  {"id": "bamboo_fence", "x": 8.9, "z": -2.7, "turn": 90},
+  {"id": "bamboo_fence", "x": 8.9, "z": 0.1, "turn": 90},
+  {"id": "villager", "x": 0.1, "z": 0.6, "turn": -20, "action": "walk", "to": [-1.3, 6.4], "name": "陶淵明", "say": "衣服沾溼沒關係，只要不違背自己的心願。", "mood": "calm"},
+  {"id": "well", "x": -3.4, "z": 0.4, "turn": 30},
+  {"id": "goose", "x": 2.5, "z": 2.6, "turn": -60},
+  {"id": "goose", "x": 3.3, "z": 3.3, "turn": -80, "size": 0.75},
+  {"id": "woven_basket", "x": 3.1, "z": -1.5},
+  {"id": "stone_table", "x": -6.9, "z": 1.8},
+  {"id": "flower_bush", "x": -3.6, "z": -3.2},
+  {"id": "flower_bush", "x": 2.6, "z": -5.2},
+  {"id": "rocks", "x": 7.6, "z": 3, "turn": 60}
+ ]
+}

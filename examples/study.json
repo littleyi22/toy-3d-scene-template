@@ -1,0 +1,28 @@
+{
+ "title": "太史公書房",
+ "text": "司馬遷〈報任少卿書〉\n亦欲以究天人之際，通古今之變，成一家之言。",
+ "ground": "wood",
+ "backdrop": "room",
+ "light": "day",
+ "music": "flight_of_the_jade_spirit",
+ "camera": {"from": [2.6, 2.9, 7.6], "to": [-0.3, 1.1, -1.9]},
+ "items": [
+  {"id": "rug_orange", "x": 0, "z": -1.6},
+  {"id": "writing_desk", "x": 0, "z": -1.8},
+  {"id": "sima_qian", "x": 0, "z": -3.15, "action": "sittalk", "name": "司馬遷", "say": "這一篇要寫誰呢？"},
+  {"id": "bookshelf", "x": -1.6, "z": -5.45},
+  {"id": "cabinet", "x": 4.7, "z": -5.3},
+  {"id": "hanging_scroll", "x": 3.45, "z": -5.68, "y": 1.35},
+  {"id": "folding_screen", "x": 6.2, "z": -3.4, "turn": -50},
+  {"id": "celadon_vase", "x": -6.9, "z": -4.6},
+  {"id": "candlestick", "x": 3.1, "z": -1.4},
+  {"id": "candlestick", "x": -3.1, "z": -1.4},
+  {"id": "book_stack", "x": -4.9, "z": -3.6, "turn": 20},
+  {"id": "xiangqi_board", "x": -2.5, "z": 2.1, "turn": 14},
+  {"id": "xiang_yu", "x": -3.3, "z": 2.2, "turn": 75, "on": true, "size": 0.62, "name": "項羽"},
+  {"id": "liu_bang", "x": -1.7, "z": 1.9, "turn": -80, "on": true, "size": 0.62, "name": "劉邦"},
+  {"id": "cat", "x": 2.6, "z": 1.5, "turn": -35},
+  {"id": "travel_bag", "x": 6.6, "z": -0.6, "turn": -60},
+  {"id": "rug_green", "x": 5.4, "z": 1.6, "turn": 10}
+ ]
+}

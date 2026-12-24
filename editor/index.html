@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>玩具場景製作器｜不用寫程式，拖一拖就能搭出 3D 場景</title>
+<meta name="description" content="挑人物、房子和樹，擺好位置，就能做出玩具風的 3D 場景。可以分享連結、存成圖片，也可以請 AI 先幫你擺好。">
+<meta name="theme-color" content="#fffdf6">
+<link rel="stylesheet" href="editor.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body data-tab="shelf" data-base="../" data-view="../index.html" data-home="../gallery.html" data-props="../my-props.js" data-repo="https://github.com/littleyi22/toy-3d-scene-template" data-code="https://cdn.jsdelivr.net/gh/littleyi22/toy-3d-scene-template@1.0.0/">
+<header class="top">
+  <h1><a id="home" href="../gallery.html">玩具場景製作器</a></h1>
+  <input class="name" id="title" type="text" maxlength="40" placeholder="幫場景取個名字" aria-label="場景名稱">
+  <button class="icon" id="undo" type="button" aria-label="復原" title="復原（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-4"/></svg></button>
+  <button class="icon" id="redo" type="button" aria-label="重做" title="重做（Ctrl+Shift+Z）" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a5.5 5.5 0 0 0 0 11h4"/></svg></button>
+  <span class="grow"></span>
+  <button class="btn only-l" type="button" data-open="start">範例</button>
+  <button class="btn only-l" type="button" data-open="ai">請 AI 幫忙</button>
+  <button class="btn only-l" type="button" data-open="photo">存圖片</button>
+  <button class="btn hot" type="button" data-open="share">分享</button>
+</header>
+<main class="work">
+  <section class="side" id="shelf" aria-label="素材">
+    <div class="find"><input id="find" type="search" placeholder="找素材，例如：樹、桌、燈籠" aria-label="找素材"></div>
+    <div class="cats" id="cats" role="group" aria-label="素材分類"></div>
+    <div class="goods" id="goods"></div>
+  </section>
+  <section id="stage" aria-label="場景畫面">
+    <div id="view"></div>
+    <p class="tip" id="tip" hidden></p>
+    <div class="float bl"><button class="btn" id="front" type="button">正面</button><button class="btn" id="above" type="button">俯視</button></div>
+    <div class="quick" id="quick" role="group" aria-label="調整選到的東西" hidden></div>
+    <div class="wait" id="wait" role="status">正在準備玩具…</div>
+  </section>
+  <section class="side" id="panel" aria-label="設定"></section>
+</main>
+<nav class="tabs" id="tabs" aria-label="切換工具"></nav>
+<dialog id="start" aria-labelledby="start-h"><div class="box"><header><h2 id="start-h">從哪裡開始？</h2><button class="icon" type="button" data-close aria-label="關閉"></button></header><p>挑一個範例來改，或是從空白開始。原本的場景可以按「復原」找回來。</p><div class="cards" id="cards"></div><h3>打開之前的存檔</h3><button class="btn" id="openfile" type="button">選擇存檔（.json）</button><input id="file" type="file" accept=".json,application/json" hidden></div></dialog>
+<dialog id="ai" aria-labelledby="ai-h"><div class="box"><header><h2 id="ai-h">請 AI 幫你擺場景</h2><button class="icon" type="button" data-close aria-label="關閉"></button></header>
+  <ol class="steps">
+    <li><label for="ask"><b>寫下你想要的場景</b></label><textarea id="ask" placeholder="例如：〈愛蓮說〉。周敦頤站在荷花池邊看花，旁邊有涼亭和柳樹，一位朋友問他為什麼喜歡蓮花。"></textarea></li>
+    <li><b>複製提示詞，貼給 ChatGPT、Gemini 或 Claude</b><br>提示詞裡已經寫好素材清單和規則。<br><button class="btn" id="copyask" type="button" style="margin-top:6px">複製提示詞</button></li>
+    <li><label for="answer"><b>把 AI 的回答整段貼回來</b></label><textarea id="answer" placeholder="貼在這裡，前後有多餘的文字也沒關係"></textarea><button class="btn hot" id="useanswer" type="button">變成場景</button><p id="aimsg" role="alert" style="margin:8px 0 0"></p></li>
+  </ol></div></dialog>
+<dialog id="photo" aria-labelledby="photo-h"><div class="box"><header><h2 id="photo-h">存圖片</h2><button class="icon" type="button" data-close aria-label="關閉"></button></header>
+  <img id="shot" alt="場景圖片預覽" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid var(--line);display:block;margin-bottom:12px">
+  <label class="check" style="margin-bottom:12px"><input id="withtalk" type="checkbox" checked><span>圖片裡要有名牌和對話</span></label>
+  <a class="btn hot" id="saveshot" download="玩具場景.png">下載圖片（1920×1080）</a></div></dialog>
+<dialog id="share" aria-labelledby="share-h"><div class="box"><header><h2 id="share-h">分享場景</h2><button class="icon" type="button" data-close aria-label="關閉"></button></header>
+  <p>別人打開時，會從你現在的角度看場景。</p>
+  <div class="link"><input id="link" type="text" readonly aria-label="分享連結"><button class="btn hot" id="copylink" type="button">複製連結</button><a class="btn" id="golink" target="_blank" rel="noopener">打開看看</a></div>
+  <p class="note" style="margin-top:8px">整個場景都存在連結裡，所以連結會很長。場景改過以後，要重新複製一次。</p>
+  <h3>存成檔案</h3>
+  <div class="outs"><div><b>網頁檔</b><p>點兩下就能打開，也能放到自己的網站。要連上網路才看得到 3D。</p><button class="btn" id="savehtml" type="button">下載網頁檔</button></div><div><b>場景存檔</b><p>下次可以打開繼續改。放進 GitHub Repo，就是 scene.json。</p><button class="btn" id="savejson" type="button">下載存檔</button></div></div>
+  <p class="note" style="margin-top:14px">素材採用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>：可以用在教學和自己的作品，要標示「奕鈞老師 玩具風 3D 素材」，不能拿來營利。</p></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="editor.js"></script>
+</body>
+</html>
